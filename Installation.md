@@ -1,0 +1,19 @@
+# Installation
+
+**FasTnT** EPCIS repository can be setup easily simply by following a few steps:
+
+## Prerequisites
+
+FasTnT EPCIS relies on **.NET Core 2.2** and **PostgreSQL** 9.5 or newer.
+You'll need to create a new user/database for the EPCIS repository on your PostgreSQL server.
+
+## Setup
+
+Setup FasTnT EPCIS repository is as easy as following these 4 steps:
+
+1. Clone the solution or download the latest release code, and open a terminal on the root folder;
+2. Update the connection string: `$dotnet user-secrets set ConnectionStrings:FasTnT.Database "{your connectionstring}" -p src\FasTnT.Host\FasTnT.Host.csproj`;
+3. Start the repository with the command `$dotnet run -p src\FasTnT.Host\FasTnT.Host.csproj`;
+4. Create the SQL schemas and tables: `$curl -X POST http://localhost:54805/EpcisServices/1.2/Database/Migrate`;
+
+That's it! You have a properly working EPCIS 1.2 repository running locally.
