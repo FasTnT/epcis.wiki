@@ -14,7 +14,7 @@ FasTnT repository handles different format for EPCIS event capture:
  - XML *(as defined in GS1's 1.2 specification)*. Allowed content-types are `text/xml` and `application/xml`
  - JSON *(no official documentation exists yet for the format)*. Allowed content-type is `application/json`
  
-### Example JSON request
+### Example XML request
 
 ```
 $curl -X http://localhost:54805/EpcisServices/1.2/Capture -d 
