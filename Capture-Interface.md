@@ -6,7 +6,7 @@ Capture of EPCIS data is done by calling the HTTP endpoint `POST /EpcisServices/
 
 One capture request can contain one or multiple EPCIS events.
 
-There is no practical limit on the number of data contained in a single request, although the capture of a huge number of events in a single requests can lead to performance issues in both capture and [subscriptions](subscriptions.md#implementation).
+There is no practical limit on the number of data contained in a single request, although the capture of a huge number of events in a single requests can lead to performance issues in both capture and [subscriptions](subscriptions.md#implementation) interfaces.
 
 ### Format
 
@@ -87,10 +87,11 @@ Response: `HTTP/1.1 200 OK`
 
 ## Capture Result
 
-The capture response contains no data if it succeeds. The calling application should rely on the HTTP status code to determine if the capture succeeded.
+The capture response contains no data if it succeeds. The calling application should rely on the HTTP status code to determine if the capture operation succeeded.
 
 A failure, however, *should* comply with the EPCIS 1.2 standard, and thus contain one of these exception responses:
  - ImplementationException
+ - InvalidURIException
  - ValidationException
 
 FasTnT EPCIS repository will always capture all or none of the data sent in a single request, should it be EPCIS events or CBV masterdata.
