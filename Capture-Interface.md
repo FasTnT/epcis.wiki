@@ -85,6 +85,60 @@ $curl -X http://localhost:54805/EpcisServices/1.2/Capture -d
 
 Response: `HTTP/1.1 200 OK`
 
+## Masterdata Capture
+
+There are 2 different ways to capture CBV masterdata using FasTnT EPCIS repository. The first one is to send a MasterDataDocument to the /EpcisServices/1.2/Capture endpoint, like this:
+
+```
+$curl -d
+<epcismd:EPCISMasterDataDocument xmlns:epcismd="urn:epcglobal:epcis-masterdata:xsd:1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" schemaVersion="1.0" creationDate="2005-07-11T11:30:47.0Z">
+  <EPCISBody> 
+    <VocabularyList> 
+      <Vocabulary type="urn:epcglobal:epcis:vtype:BusinessLocation"> 
+        <VocabularyElementList> 
+          <VocabularyElement id="urn:epc:id:sgln:0037000.00729.8201">
+            <attribute id="urn:epcglobal:cbv:mda:sst">201</attribute>
+          </VocabularyElement>
+          <VocabularyElement id="urn:epc:id:sgln:0037000.00729.8202">
+            <attribute id="urn:epcglobal:cbv:mda:sst">202</attribute>
+            <attribute id="urn:epcglobal:cbv:mda:ssa">402</attribute>
+          </VocabularyElement>
+        </VocabularyElementList>
+      </Vocabulary>
+    </VocabularyList>
+  </EPCISBody>
+</epcismd:EPCISMasterDataDocument>
+```
+
+The second option is to include the MasterData in the header of an EPCIS Event capture. See the PostMan collections for more details and examples.
+
+## Masterdata Capture
+
+There are 2 different ways to capture CBV masterdata using FasTnT EPCIS repository. The first one is to send a MasterDataDocument to the /EpcisServices/1.2/Capture endpoint, like this:
+
+```
+$curl -d
+<epcismd:EPCISMasterDataDocument xmlns:epcismd="urn:epcglobal:epcis-masterdata:xsd:1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" schemaVersion="1.0" creationDate="2005-07-11T11:30:47.0Z">
+  <EPCISBody> 
+    <VocabularyList> 
+      <Vocabulary type="urn:epcglobal:epcis:vtype:BusinessLocation"> 
+        <VocabularyElementList> 
+          <VocabularyElement id="urn:epc:id:sgln:0037000.00729.8201">
+            <attribute id="urn:epcglobal:cbv:mda:sst">201</attribute>
+          </VocabularyElement>
+          <VocabularyElement id="urn:epc:id:sgln:0037000.00729.8202">
+            <attribute id="urn:epcglobal:cbv:mda:sst">202</attribute>
+            <attribute id="urn:epcglobal:cbv:mda:ssa">402</attribute>
+          </VocabularyElement>
+        </VocabularyElementList>
+      </Vocabulary>
+    </VocabularyList>
+  </EPCISBody>
+</epcismd:EPCISMasterDataDocument>
+```
+
+The second option is to include the MasterData in the header of an EPCIS Event capture. See the PostMan collections for more details and examples.
+
 ## Capture Result
 
 The capture response contains no data if it succeeds. The calling application should rely on the HTTP status code to determine if the capture operation succeeded.
