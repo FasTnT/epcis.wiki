@@ -9,11 +9,8 @@ FasTnT EPCIS repository implements a full query interface as defined in the 1.2 
  - Unsubscribe
  - GetSubscriptionIDs
 
-All the different queries supports multiple content-types:
- - XML: `test/xml` or `application/xml`
- - SOAP: `application/soap+xml`
-
-The requests examples in this wiki are in XML format, you can find more details and SOAP examples in the Postman collections in the source code.
+The endpoint for the query interface is `/v1_2/Query`.
+All the different queries are made on the EPCIS 1.2 repository using SOAP binding and content-type `application/xml` or `text/xml`.
 
 ## GetStandardVersion
 
@@ -21,13 +18,13 @@ This query returns the currently implemented version of GS1's EPCIS standard. Th
 
 Query: 
 ```
-$curl -X POST http://localhost:54805/EpcisServices/1.2/Query -d
+$curl -X POST http://localhost:54805/v1_2/Query -d
 <?xml version="1.0" encoding="UTF-8"?>
-<epcisq:EPCISQueryDocument xmlns:epcisq="urn:epcglobal:epcis-query:xsd:1" schemaVersion="1" creationDate="2019-03-07T14:06:20.685Z">
-  <EPCISBody>
-    <epcisq:GetStandardVersion />
-  </EPCISBody>
-</epcisq:EPCISQueryDocument>
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:urn="urn:epcglobal:epcis-query:xsd:1">
+  <soapenv:Body>
+    <urn:GetStandardVersion />
+  </soapenv:Body>
+</soapenv:Envelope>
 ```
 
 Response:
@@ -35,11 +32,11 @@ Response:
 HTTP/1.1 200 OK
 
 <?xml version="1.0" encoding="utf-8"?>
-<epcisq:EPCISQueryDocument xmlns:epcisq="urn:epcglobal:epcis-query:xsd:1" creationDate="2019-03-08T14:06:20.954Z" schemaVersion="1">
-    <EPCISBody>
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:epcisq="urn:epcglobal:epcis-query:xsd:1">
+    <soapenv:Body>
         <epcisq:GetStandardVersionResult>1.2</epcisq:GetStandardVersionResult>
-    </EPCISBody>
-</epcisq:EPCISQueryDocument>
+    </soapenv:Body>
+</soapenv:Envelope>
 ```
 
 ## GetVendorVersion
@@ -48,13 +45,13 @@ This query returns the current version of FasTnT EPCIS repository.
 
 Query: 
 ```
-$curl -X POST http://localhost:54805/EpcisServices/1.2/Query -d
+$curl -X POST http://localhost:54805/v1_2/Query -d
 <?xml version="1.0" encoding="UTF-8"?>
-<epcisq:EPCISQueryDocument xmlns:epcisq="urn:epcglobal:epcis-query:xsd:1" schemaVersion="1" creationDate="2019-03-08T14:08:15.257Z">
-  <EPCISBody>
-    <epcisq:GetVendorVersion />
-  </EPCISBody>
-</epcisq:EPCISQueryDocument>
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:urn="urn:epcglobal:epcis-query:xsd:1">
+  <soapenv:Body>
+    <urn:GetVendorVersion />
+  </soapenv:Body>
+</soapenv:Envelope>
 ```
 
 Response:
@@ -62,11 +59,11 @@ Response:
 HTTP/1.1 200 OK
 
 <?xml version="1.0" encoding="utf-8"?>
-<epcisq:EPCISQueryDocument xmlns:epcisq="urn:epcglobal:epcis-query:xsd:1"  creationDate="2019-03-08T14:08:15.639Z" schemaVersion="1">
-    <EPCISBody>
-        <epcisq:GetVendorVersionResult>0.4.0</epcisq:GetVendorVersionResult>
-    </EPCISBody>
-</epcisq:EPCISQueryDocument>
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:epcisq="urn:epcglobal:epcis-query:xsd:1">
+    <soapenv:Body>
+        <epcisq:GetVendorVersionResult>0.6.0</epcisq:GetVendorVersionResult>
+    </soapenv:Body>
+</soapenv:Envelope>
 ```
 
 ## GetQueryNames
