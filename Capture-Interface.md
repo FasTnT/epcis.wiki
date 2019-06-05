@@ -1,6 +1,6 @@
 # Capture Interface
 
-Capture of EPCIS data is done by calling the HTTP endpoint `POST /EpcisServices/1.2/Capture`.  This endpoint allows to capture both **EPCIS events** and **CBV masterdata**
+Capture of EPCIS data is done by calling the HTTP endpoints `POST /v1_2/Capture` or `POST /v2_0/Capture`.  These endpoints allow to capture both **EPCIS events** and **CBV masterdata**
 
 ## Event Capture
 
@@ -10,14 +10,14 @@ There is no practical limit on the number of data contained in a single request,
 
 ### Format
 
-FasTnT repository handles different format for EPCIS event capture:
- - XML *(as defined in GS1's 1.2 specification)*. Allowed content-types are `text/xml` and `application/xml`
- - JSON *(no official documentation exists yet for the format)*. Allowed content-type is `application/json`
+FasTnT repository handles different format for EPCIS event capture depending on the endpoint called:
+ - XML *(as defined in GS1's 1.2 specification)* for endpoint `/v1_2/Capture`. Allowed content-types are `text/xml` and `application/xml`
+ - JSON *(no official documentation exists yet for the format)* for endpoint `/v2_0/Capture`. Allowed content-type is `application/json`
  
 ### Example XML request
 
 ```
-$curl -X http://localhost:54805/EpcisServices/1.2/Capture -d 
+$curl -X http://localhost:54805/v1_2/Capture -d 
 <?xml version="1.0" encoding="utf-8"?>
 <EPCISDocument xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" creationDate="2005-07-11T11:30:47+00:00" schemaVersion="1.2" xmlns="urn:epcglobal:epcis:xsd:1">
   <EPCISBody xmlns="">
@@ -45,12 +45,12 @@ $curl -X http://localhost:54805/EpcisServices/1.2/Capture -d
 </EPCISDocument>
 ```
 
-Response: `HTTP/1.1 200 OK`
+Response: `HTTP/1.1 204 No Content`
 
 ### Similar example for JSON
 
 ```
-$curl -X http://localhost:54805/EpcisServices/1.2/Capture -d 
+$curl -X http://localhost:54805/v2_0/Capture -d 
 {
   "@context": "https://id.gs1.org/epcis-context.jsonld",
   "isA": "EPCISDocument",
@@ -83,14 +83,14 @@ $curl -X http://localhost:54805/EpcisServices/1.2/Capture -d
 }
 ```
 
-Response: `HTTP/1.1 200 OK`
+Response: `HTTP/1.1 204 No Content`
 
 ## Masterdata Capture
 
-There are 2 different ways to capture CBV masterdata using FasTnT EPCIS repository. The first one is to send a MasterDataDocument to the /EpcisServices/1.2/Capture endpoint, like this:
+There are 2 different ways to capture CBV masterdata using FasTnT EPCIS repository. The first one is to send a MasterDataDocument to the `/v1_2/Capture` endpoint, like this:
 
 ```
-$curl -d
+$curl -X http://localhost:54805/v1_2/Capture -d
 <epcismd:EPCISMasterDataDocument xmlns:epcismd="urn:epcglobal:epcis-masterdata:xsd:1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" schemaVersion="1.0" creationDate="2005-07-11T11:30:47.0Z">
   <EPCISBody> 
     <VocabularyList> 
@@ -110,13 +110,15 @@ $curl -d
 </epcismd:EPCISMasterDataDocument>
 ```
 
+Response: `HTTP/1.1 204 No Content`
+
 The second option is to include the MasterData in the header of an EPCIS Event capture. See the PostMan collections for more details and examples.
 
 ## Capture Result
 
 The capture response contains no data if it succeeds. The calling application should rely on the HTTP status code to determine if the capture operation succeeded.
 
-A failure, however, *should* comply with the EPCIS 1.2 standard, and thus contain one of these exception responses:
+A failure, however, *should* comply with the EPCIS standard, and thus contain one of these exception responses:
  - ImplementationException
  - InvalidURIException
  - ValidationException
