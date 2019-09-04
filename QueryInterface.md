@@ -9,10 +9,12 @@ FasTnT EPCIS repository implements a full query interface as defined in the 1.2 
  - Unsubscribe
  - GetSubscriptionIDs
 
-The endpoint for the query interface is `/v1_2/Query`.
+## SOAP endpoint
+
+The endpoint for the query interface is `/v1_2/Query.svc`.
 All the different queries are made on the EPCIS 1.2 repository using SOAP binding and content-type `application/xml` or `text/xml`.
 
-## GetStandardVersion
+### GetStandardVersion
 
 This query returns the currently implemented version of GS1's EPCIS standard. The returned value is **1.2**.
 
@@ -39,7 +41,7 @@ HTTP/1.1 200 OK
 </soapenv:Envelope>
 ```
 
-## GetVendorVersion
+### GetVendorVersion
 
 This query returns the current version of FasTnT EPCIS repository.
 
@@ -66,21 +68,48 @@ HTTP/1.1 200 OK
 </soapenv:Envelope>
 ```
 
-## GetQueryNames
+### GetQueryNames
 
+This query returns the implemented queries allowed by this EPCIS repository implementation.
 
-## Poll
+Query: 
+```
+$curl -X POST http://localhost:54805/v1_2/Query -d
+<?xml version="1.0" encoding="UTF-8"?>
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:urn="urn:epcglobal:epcis-query:xsd:1">
+  <soapenv:Body>
+    <urn:GetQueryNames />
+  </soapenv:Body>
+</soapenv:Envelope>
+```
+
+Response:
+```
+HTTP/1.1 200 OK
+
+<?xml version="1.0" encoding="utf-8"?>
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:epcisq="urn:epcglobal:epcis-query:xsd:1">
+    <soapenv:Body>
+        <epcisq:GetQueryNamesResult>
+            <string>SimpleEventQuery</string>
+            <string>SimpleMasterDataQuery</string>
+        </epcisq:GetQueryNamesResult>
+    </soapenv:Body>
+</soapenv:Envelope>
+```
+
+### Poll
 
 There are 2 available queries by default:
  - SimpleEventQuery
  - SimpleMasterDataQuery
 
-## Subscribe
+### Subscribe
 
 Create a new subscription on the EPCIS server.
 See the [subscription](subscription.md) page for more details.
 
-## Unsubscribe
+### Unsubscribe
 
 Remove an existing subscription from the EPCIS server.
 See the [subscription](subscription.md) page for more details.
