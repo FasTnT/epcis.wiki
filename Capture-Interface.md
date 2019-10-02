@@ -6,13 +6,13 @@ Capture of EPCIS data is done by calling the HTTP endpoints `POST /v1_2/Capture`
 
 One capture request can contain one or multiple EPCIS events.
 
-There is no practical limit on the number of data contained in a single request, although the capture of a huge number of events in a single requests can lead to performance issues in both capture and [subscriptions](subscriptions.md#implementation) interfaces.
+There is no practical limit on the number of data contained in a single request, although the capture of a huge number of events in a single requests can lead to performance issues in both capture and [subscriptions](Subscriptions.md#implementation) methods.
 
 ### Format
 
 FasTnT repository handles different format for EPCIS event capture depending on the endpoint called:
  - XML *(as defined in GS1's 1.2 specification)* for endpoint `/v1_2/Capture`. Allowed content-types are `text/xml` and `application/xml`
- - JSON *(no official documentation exists yet for the format)* for endpoint `/v2_0/Capture`. Allowed content-type is `application/json`
+ - JSON *(draft EPCIS 2.0 specification)* for endpoint `/v2_0/Capture`. Allowed content-type is `application/json`
  
 ### Example XML request
 
@@ -47,7 +47,7 @@ $curl -X http://localhost:54805/v1_2/Capture -d
 
 Response: `HTTP/1.1 204 No Content`
 
-### Similar example for JSON
+### Similar example for JSON (EPCIS 2.0)
 
 ```
 $curl -X http://localhost:54805/v2_0/Capture -d 
@@ -127,4 +127,4 @@ FasTnT EPCIS repository will always capture all or none of the data sent in a si
 
 ## Related Informations
 
-More example of event capture can be found in the Postman sample collections in the repository's source code.
+More example of event capture can be found in the Postman collections in the repository's source code.
