@@ -17,3 +17,13 @@ Setup FasTnT EPCIS repository is as easy as following these 4 steps:
 4. Create the SQL schemas and tables: `$curl -X POST http://localhost:54805/EpcisServices/1.2/Database/Migrate`;
 
 That's it! You have a properly working EPCIS 1.2 repository running locally.
+
+## Tests
+
+To ensure the correct implementation of the EPCIS specification, the code base containsboth unit and integration tests that you can run at any time.
+
+To properly run integration tests, you need to setup a new database in PostgreSQL and configure the connection string in the user secrets: `$dotnet user-secrets set ConnectionStrings:FasTnT.Database "{your connectionstring}" -p test\FasTnT.Host\FasTnT.IntegrationTests.csproj`;
+
+If you don't setup this connection string, running the integration tests will end up with inconclusive result (not failed), and only unit tests will run.
+
+Then you can run the tests using the command: `$dotnet test FasTnT.sln`
