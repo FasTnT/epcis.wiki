@@ -4,14 +4,14 @@ The goal of this wiki is to provide a quickstart guide to deploy and use FasTnT 
 
 ## Index
 
-- [Installation](Installation.md)
-- [Project Architecture](Architecture.md)
-- [Capture interface](Capture-interface.md)
+- [Installation](Installation)
+- [Project Architecture](Architecture)
+- [Capture interface](Capture-interface)
 - Query interface
-  - [General](Query-interface.md)
-  - [Subscriptions](Subscriptions.md)
+  - [General](Query-interface)
+  - [Subscriptions](Subscriptions)
 
-**Notice**: even if efforts are made to make this project as reliable as possible, there is no guarantee that the data stored in FasTnT EPCIS repository reflects the reality. You use this program under your own resposibility.
+**Notice**: even if efforts are made to make this project as reliable as possible, there is no guarantee that the data stored in FasTnT EPCIS repository reflects the reality. You use this program under your own responsibility.
 
 *Note that this wiki is still in development, some section might still lack some information or need improvements.* 
 
