@@ -107,9 +107,9 @@ There are 2 available queries by default:
 ### Subscribe
 
 Create a new subscription on the EPCIS server.
-See the [subscription](Subscription.md) page for more details.
+See the [subscriptions](Subscriptions.md) page for more details.
 
 ### Unsubscribe
 
 Remove an existing subscription from the EPCIS server.
-See the [subscription](Subscription.md) page for more details.
+See the [subscriptions](Subscriptions.md) page for more details.
