@@ -38,7 +38,9 @@ This query will be executed once per hour at the top of the hour. See the sectio
 
 The EPCIS 1.2 specification also contains another way to execute the subscription delivery, by specifying a "trigger" value. 
 
-If the `trigger` field is specified instead of the `schedule` one, then the subscription will only be delivered when the specified trigger is manually called. The endpoint to call a trigger is `{BaseUrl}/v1_2/Subscription/Trigger/{triggerName}`.
+If the `trigger` field is specified instead of the `schedule` one, then the subscription will only be delivered when the specified trigger is manually called. The endpoint to call a trigger is:
+
+`GET {BaseUrl}/v1_2/Subscription/Trigger/{triggerName}`.
 
 ## Subscription result
 
