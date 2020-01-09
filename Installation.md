@@ -22,7 +22,7 @@ That's it! You have a properly working EPCIS 1.2 repository running locally.
 
 To ensure the correct implementation of the EPCIS specification, the code base contains both unit and integration tests that you can run at any time.
 
-To properly run integration tests, you need to setup a new database in PostgreSQL and configure the connection string in the user secrets: `$dotnet user-secrets set ConnectionStrings:FasTnT.Database "{your test connectionstring}" -p test\FasTnT.Host\FasTnT.IntegrationTests.csproj`;
+To properly run integration tests, you need to setup a new database in PostgreSQL and configure the connection string in the user secrets: `$dotnet user-secrets set ConnectionStrings:FasTnT.Database "{your test connectionstring}" -p test\FasTnT.IntegrationTests\FasTnT.IntegrationTests.csproj`;
 
 If you don't setup this connection string, running the integration tests will end up with inconclusive result (not failed), and only unit tests will run.
 
