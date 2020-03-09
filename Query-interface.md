@@ -11,12 +11,10 @@ FasTnT EPCIS repository implements a full query interface as defined in the GS1 
 
 ## Endpoints
 
-There are multiple endpoints available for queries in the repositories:
+There are 2 different endpoints available for queries in the repository:
 
  - [SOAP endpoint](Query-interface-SOAP): `/v1_2/Query.svc`
  - [XML endpoint](Query-interface-XML): `/v1_2/Query`
-
- There is also another REST endpoint for the EPCIS 2.0 specification compliance *(still in draft)*: [EPCIS 2.0 query endpoint](Query-interface-2.0)
 
  ## Generalities
 
