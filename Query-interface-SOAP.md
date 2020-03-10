@@ -98,12 +98,12 @@ Each of these queries have a set of accepted parameters that you can find in the
 ## Subscribe
 
 Create a new subscription on the EPCIS server.
-See the [subscription](Subscription.md) page for more details.
+See the [subscriptions](Subscriptions.md) page for more details.
 
 ## Unsubscribe
 
 Remove an existing subscription from the EPCIS server.
-See the [subscription](Subscription.md) page for more details.
+See the [subscriptions](Subscriptions.md) page for more details.
 
 ## List all subscription IDs
 
