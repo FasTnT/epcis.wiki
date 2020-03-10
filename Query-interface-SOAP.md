@@ -93,7 +93,7 @@ There are 2 available queries by default:
  - SimpleEventQuery
  - SimpleMasterDataQuery
 
-Each of these queries have a set of accepted parameters that you can find in the specification document, and you can find examples of most of them in the Postmand example collection.
+Each of these queries have a set of accepted parameters that you can find in the specification document, and you can find examples of most of them in the Postman example collection.
 
 ## Subscribe
 
