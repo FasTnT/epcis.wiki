@@ -4,7 +4,7 @@
 
 ## Prerequisites
 
-FasTnT EPCIS relies on **.NET Core 2.2** and **PostgreSQL** 9.5 or newer.
+FasTnT EPCIS relies on **.NET Core 3.1** and **PostgreSQL** 9.5 or newer.
 You'll need to create a new user/database for the EPCIS repository on your PostgreSQL server.
 
 ## Setup
