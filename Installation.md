@@ -14,7 +14,7 @@ Setup FasTnT EPCIS repository is as easy as following these 4 steps:
 1. Clone the solution or download the latest release code, and open a terminal on the root folder;
 2. Update the connection string: `$dotnet user-secrets set ConnectionStrings:FasTnT.Database "{your connectionstring}" -p src\FasTnT.Host\FasTnT.Host.csproj`;
 3. Start the repository with the command `$dotnet run -p src\FasTnT.Host\FasTnT.Host.csproj --urls "http://localhost:5102/"`;
-4. Create the SQL schemas and tables: `$curl -X POST http://localhost:5102/EpcisServices/1.2/Database/Migrate`;
+4. Create the SQL schemas and tables: `$curl -X POST http://localhost:5102/EpcisServices/1.2/Database/Migrate -d ""`;
 
 That's it! You have a properly working EPCIS 1.2 repository running locally.
 
