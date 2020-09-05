@@ -1,13 +1,16 @@
 # Installation
 
-**FasTnT** EPCIS repository can be setup easily simply by following a few steps:
 
-## Prerequisites
+## Local Instance
+
+**FasTnT** EPCIS repository can be setup on your local machine very easily.
+
+### Prerequisites
 
 FasTnT EPCIS relies on **.NET Core 3.1** and **PostgreSQL 9.5** or newer.
 You'll need to create a new user/database for the EPCIS repository on your PostgreSQL server.
 
-## Setup
+### Setup
 
 Setup FasTnT EPCIS repository is as easy as following these 2 steps:
 
@@ -16,7 +19,7 @@ Setup FasTnT EPCIS repository is as easy as following these 2 steps:
 
 That's it! You have a properly working EPCIS 1.2 repository running locally.
 
-## Tests
+### Tests
 
 To ensure the correct implementation of the EPCIS specification, the code base contains both unit and integration tests that you can run at any time.
 
@@ -25,3 +28,9 @@ To properly run integration tests, you need to setup a new database in PostgreSQ
 If you don't setup this connection string, running the integration tests will end up with inconclusive result (not failed), and only unit tests will run.
 
 Then you can run the tests using the command: `$dotnet test FasTnT.sln`
+
+## Microsoft Azure
+
+It is also simple to deploy the repository in the Microsoft Azure cloud, an [ARM template](https://raw.githubusercontent.com/FasTnT/epcis/develop/.azure/templates/fastnt.template.json) was created in order to do so. The deployment on Azure can only be done directly by following [this link](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2FFasTnT%2Fepcis%2Fdevelop%2F.azure%2Ftemplates%2Ffastnt.template.json)
+
+As of september 2020, you can run an instance of **FasTnT EPCIS** on Microsoft Azure cloud from around 25€ per month.
