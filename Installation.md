@@ -9,11 +9,10 @@ You'll need to create a new user/database for the EPCIS repository on your Postg
 
 ## Setup
 
-Setup FasTnT EPCIS repository is as easy as following these 3 steps:
+Setup FasTnT EPCIS repository is as easy as following these 2 steps:
 
 1. Clone the solution or download the latest release code, and open a terminal on the root folder;
-2. Update the connection string: `$dotnet user-secrets set ConnectionStrings:FasTnT.Database "{your connectionstring}" -p src\FasTnT.Host\FasTnT.Host.csproj`;
-3. Start the repository with the command `$dotnet run -p src\FasTnT.Host\FasTnT.Host.csproj --urls "http://localhost:5102/"`;
+2. Start the repository with the command `$dotnet run -p src\FasTnT.Host\FasTnT.Host.csproj --urls "http://localhost:5102/" --ConnectionStrings:FasTnT.Database "{your connectionstring}"`;
 
 That's it! You have a properly working EPCIS 1.2 repository running locally.
 
